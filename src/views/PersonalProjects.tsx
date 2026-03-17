@@ -1,9 +1,24 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import Container from "@/components/Container";
 
 interface IPersonalProjectsProps {}
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true as const },
+  transition: { duration: 0.6, ease: "easeOut" as const, delay },
+});
+
+const fadeLeft = (delay = 0) => ({
+  initial: { opacity: 0, x: -50 },
+  whileInView: { opacity: 1, x: 0 },
+  viewport: { once: true as const },
+  transition: { duration: 0.6, ease: "easeOut" as const, delay },
+});
 
 const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
   props
@@ -11,12 +26,15 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
   return (
     <section id="personal" className="py-16 bg-blue-50">
       <Container>
-        <h1 className="text-4xl md:text-5xl font-bold my-5 xl:my-14 text-center">
+        <motion.h1
+          {...fadeUp()}
+          className="text-4xl md:text-5xl font-bold my-5 xl:my-14 text-center"
+        >
           My Personal Projects
-        </h1>
+        </motion.h1>
 
         {/* Chess Game Project */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4 mb-10">
             <div className="flex flex-col md:flex-row items-center justify-center mb-8">
               <div className="mb-4 mr-0 md:mb-0 md:mr-8">
@@ -72,10 +90,10 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* RoboWater Project */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4 mb-10">
             <div className="flex flex-col md:flex-row items-center justify-center mb-8">
               <div>
@@ -120,10 +138,10 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Company Profile Landing Page */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col md:flex-row items-center justify-center mb-8">
             <div className="mb-4 mr-0 md:mb-0 md:mr-8">
               <Image
@@ -174,10 +192,10 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               Check it Out!
             </a>
           </div>
-        </div>
+        </motion.div>
 
         {/* Web App Blog */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4 mb-10">
             <div className="flex flex-col md:flex-row items-center justify-center mb-8">
               <div className="mb-4 mr-0 md:mb-0 md:mr-8">
@@ -243,10 +261,10 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Money Tracker App */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4 mb-10">
             <div className="flex flex-col md:flex-row items-center justify-center mb-8">
               <div>
@@ -290,10 +308,10 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Sayurmoms Landing Page */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4 mb-10">
             <div className="flex flex-col md:flex-row items-center justify-center mb-8">
               <div className="mb-4 mr-0 md:mb-0 md:mr-8">
@@ -360,10 +378,10 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Prototype Landing Page */}
-        <div className="mb-16">
+        <motion.div {...fadeUp(0.1)} className="mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4">
             <div className="flex flex-col md:flex-row items-center justify-center mb-8">
               <div className="mb-4 mr-0 md:mb-0 md:mr-8">
@@ -419,7 +437,7 @@ const PersonalProjects: React.FunctionComponent<IPersonalProjectsProps> = (
               </a>
             </div>
           </div>
-        </div>
+        </motion.div>
       </Container>
     </section>
   );

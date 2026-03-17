@@ -1,8 +1,16 @@
 "use client";
 import React from "react";
+import { motion } from "framer-motion";
 import Container from "@/components/Container";
 
 interface ITechStackProps {}
+
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true as const },
+  transition: { duration: 0.6, ease: "easeOut" as const, delay },
+});
 
 const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
   const techCategories = [
@@ -35,6 +43,10 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
         {
           name: "CSS3",
           icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/css3/css3-original.svg",
+        },
+        {
+          name: "PHP",
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/php/php-original.svg",
         },
       ],
     },
@@ -84,6 +96,10 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
         {
           name: "Supabase",
           icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/supabase/supabase-original.svg",
+        },
+        {
+          name: "Laravel",
+          icon: "https://cdn.jsdelivr.net/gh/devicons/devicon/icons/laravel/laravel-original.svg",
         },
       ],
     },
@@ -224,21 +240,31 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
     <section id="techstack" className="py-16 bg-blue-50">
       <Container>
         <div className="text-center mb-16">
-          <h1 className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent">
+          <motion.h1
+            {...fadeUp()}
+            className="text-4xl md:text-5xl font-bold mb-6 bg-gradient-to-r from-blue-600 to-blue-800 bg-clip-text text-transparent"
+          >
             Tech Stack & Expertise
-          </h1>
-          <p className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed">
+          </motion.h1>
+          <motion.p
+            {...fadeUp(0.1)}
+            className="text-lg md:text-xl text-gray-600 max-w-3xl mx-auto leading-relaxed"
+          >
             A comprehensive overview of technologies, frameworks, and tools I
             use to build scalable and efficient software solutions across the
             full development stack.
-          </p>
+          </motion.p>
         </div>
 
         {/* Desktop Layout */}
         <div className="hidden md:grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 gap-8">
           {techCategories.map((category, index) => (
-            <div
+            <motion.div
               key={index}
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true as const }}
+              transition={{ duration: 0.5, ease: "easeOut" as const, delay: index * 0.05 }}
               className={`${category.bgColor} ${category.borderColor} border-2 rounded-2xl p-6 hover:shadow-xl transition-all duration-300 transform hover:-translate-y-2 relative`}
             >
               {/* Technology Count Badge - Top Right */}
@@ -284,7 +310,7 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
                   </div>
                 ))}
               </div>
-            </div>
+            </motion.div>
           ))}
         </div>
 
@@ -292,8 +318,12 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
         <div className="md:hidden">
           <div className="flex gap-4 overflow-x-auto pb-4 scrollbar-hide">
             {techCategories.map((category, index) => (
-              <div
+              <motion.div
                 key={index}
+                initial={{ opacity: 0, y: 40 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true as const }}
+                transition={{ duration: 0.5, ease: "easeOut" as const, delay: index * 0.05 }}
                 className={`${category.bgColor} ${category.borderColor} border-2 rounded-2xl p-4 hover:shadow-xl transition-all duration-300 min-w-[280px] relative flex-shrink-0`}
               >
                 {/* Technology Count Badge - Top Right */}
@@ -339,7 +369,7 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
                     </div>
                   ))}
                 </div>
-              </div>
+              </motion.div>
             ))}
           </div>
 
@@ -352,7 +382,7 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
         </div>
 
         {/* Additional Skills Section */}
-        <div className="mt-16 text-center">
+        <motion.div {...fadeUp(0.2)} className="mt-16 text-center">
           <div className="bg-white rounded-2xl p-8 shadow-lg border border-gray-200">
             <h3 className="text-2xl font-bold text-gray-800 mb-6">
               Additional Skills & Certifications
@@ -387,10 +417,10 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
               </div>
             </div>
           </div>
-        </div>
+        </motion.div>
 
         {/* Stats */}
-        <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
+        <motion.div {...fadeUp(0.3)} className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-6">
           <div className="text-center">
             <div className="text-3xl font-bold text-blue-600">50+</div>
             <div className="text-sm text-gray-600">Technologies</div>
@@ -407,7 +437,7 @@ const TechStack: React.FunctionComponent<ITechStackProps> = (props) => {
             <div className="text-3xl font-bold text-orange-600">Full Stack</div>
             <div className="text-sm text-gray-600">Developer</div>
           </div>
-        </div>
+        </motion.div>
       </Container>
 
       <style jsx>{`

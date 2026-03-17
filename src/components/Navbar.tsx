@@ -2,6 +2,7 @@
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import Container from "./Container";
 import LoginModal from "./LoginModal";
 import UserMenu from "./UserMenu";
@@ -109,7 +110,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
       <Link
         href={href}
         {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-        className="block text-white hover:text-blue-300 py-4 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-white/10 rounded-l-full"
+        className="block text-gray-800 hover:text-blue-600 py-2 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-blue-100 rounded-l-full outline-none focus:outline-none"
         onClick={onClick}
       >
         {children}
@@ -146,7 +147,12 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
 
   return (
     <>
-      <nav className="bg-blue-100 bg-opacity-50 backdrop-blur-sm fixed top-0 left-0 w-full z-40">
+      <motion.nav
+        initial={{ opacity: 0, y: -20 }}
+        animate={{ opacity: 1, y: 0 }}
+        transition={{ duration: 0.5, ease: "easeOut" as const }}
+        className="bg-blue-100 bg-opacity-50 backdrop-blur-sm fixed top-0 left-0 w-full z-40"
+      >
         <Container>
           <div className="flex items-center lg:text-lg justify-between py-2 px-5 lg:py-4 lg:px-10">
             {isLoading ? (
@@ -180,7 +186,12 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
             ) : (
               <>
                 {/* Logo */}
-                <div className="flex items-center font-poppins font-bold text-black hover:text-blue-700 transition duration-300 ease-in-out">
+                <motion.div
+                  initial={{ opacity: 0, x: -20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, ease: "easeOut" as const, delay: 0.1 }}
+                  className="flex items-center font-poppins font-bold text-black hover:text-blue-700 transition duration-300 ease-in-out"
+                >
                   <Image
                     src="/logo.png"
                     alt="Logo"
@@ -199,10 +210,15 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                   >
                     AshecOne
                   </Link>
-                </div>
+                </motion.div>
 
                 {/* Desktop Menu - Ubah md: menjadi lg: */}
-                <ul className="hidden lg:flex gap-4">
+                <motion.ul
+                  initial={{ opacity: 0, y: -10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.5, ease: "easeOut" as const, delay: 0.2 }}
+                  className="hidden lg:flex gap-4"
+                >
                   <li>
                     <Link
                       href="#professional"
@@ -263,7 +279,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                   </li>
                   <li>
                     <Link
-                      href="https://drive.google.com/file/d/13aoQ_-GF3Het5kXheeZ0qh362aReJUoX/view?usp=sharing"
+                      href="https://drive.google.com/file/d/1YJRjNaKZTOkJdPIPz1ZtkN5KhA1sA4A8/view?usp=sharing"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-medium text-black hover:text-blue-700 transition duration-300 ease-in-out px-3.5"
@@ -271,10 +287,15 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                       CV
                     </Link>
                   </li>
-                </ul>
+                </motion.ul>
 
                 {/* Desktop User Menu - Tetap lg: */}
-                <div className="hidden lg:flex lg:items-center relative">
+                <motion.div
+                  initial={{ opacity: 0, x: 20 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.5, ease: "easeOut" as const, delay: 0.3 }}
+                  className="hidden lg:flex lg:items-center relative"
+                >
                   {userName ? (
                     <div className="flex items-center relative">
                       <div className="w-8 h-8 bg-blue-500 shadow-lg border-gray-400 border-2 font-bold text-white flex items-center justify-center rounded-full">
@@ -302,7 +323,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                       Log In
                     </button>
                   )}
-                </div>
+                </motion.div>
 
                 {/* Mobile Elements - Ubah md: menjadi lg: */}
                 <div className="lg:hidden flex items-center gap-4">
@@ -334,7 +355,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
             )}
           </div>
         </Container>
-      </nav>
+      </motion.nav>
 
       {/* Mobile Side Navigation - Ubah md: menjadi lg: */}
       <div className={`lg:hidden fixed inset-0 z-[60] transition-opacity duration-300 ${
@@ -347,11 +368,11 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
         />
         
         {/* Side Panel - Slide from RIGHT */}
-        <div className={`absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-gradient-to-bl from-blue-600 via-indigo-700 to-purple-800 shadow-2xl transform transition-transform duration-300 ease-out ${
+        <div className={`absolute top-0 right-0 h-full w-80 max-w-[85vw] bg-blue-50 shadow-2xl transform transition-transform duration-300 ease-out flex flex-col ${
           isMobileMenuOpen ? 'translate-x-0' : 'translate-x-full'
         }`}>
           {/* Header */}
-          <div className="flex items-center justify-between p-6 border-b border-white/20">
+          <div className="flex items-center justify-between p-6 border-b border-blue-200 flex-shrink-0">
             <div className="flex items-center gap-3">
               <Image
                 src="/logo.png"
@@ -360,13 +381,13 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                 height={40}
                 className="rounded-full"
               />
-              <h2 className="text-white font-black text-xl font-poppins tracking-wide">
+              <h2 className="text-gray-900 font-black text-xl font-poppins tracking-wide">
                 AshecOne
               </h2>
             </div>
             <button
               onClick={handleMobileMenuToggle}
-              className="text-white hover:text-blue-300 transition-colors duration-200 p-2"
+              className="text-gray-600 hover:text-blue-600 transition-colors duration-200 p-2 outline-none focus:outline-none"
             >
               <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18 6M6 6l12 12" />
@@ -375,7 +396,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
           </div>
 
           {/* Navigation Links */}
-          <div className="py-6 space-y-2">
+          <div className="flex-1 overflow-y-auto py-3 space-y-1">
             <MobileMenuItem
               href="#professional"
               onClick={(e) => {
@@ -424,7 +445,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
             </MobileMenuItem>
             
             <MobileMenuItem
-              href="https://drive.google.com/file/d/13aoQ_-GF3Het5kXheeZ0qh362aReJUoX/view?usp=sharing"
+              href="https://drive.google.com/file/d/1YJRjNaKZTOkJdPIPz1ZtkN5KhA1sA4A8/view?usp=sharing"
               external
             >
               CV
@@ -433,11 +454,11 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
             {/* User Actions */}
             {userName ? (
               <>
-                <div className="border-t border-white/20 mt-6 pt-4 space-y-2">
+                <div className="border-t border-blue-200 mt-6 pt-4 space-y-2">
                   <div className="overflow-hidden">
                     <button
                       onClick={handleSettingsClick}
-                      className="block w-full text-left text-white hover:text-blue-300 py-4 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-white/10 rounded-l-full"
+                      className="block w-full text-left text-gray-800 hover:text-blue-600 py-2 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-blue-100 rounded-l-full outline-none focus:outline-none"
                     >
                       SETTINGS
                     </button>
@@ -445,7 +466,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                   <div className="overflow-hidden">
                     <button
                       onClick={handleLogoutClick}
-                      className="block w-full text-left text-white hover:text-red-300 py-4 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-white/10 rounded-l-full"
+                      className="block w-full text-left text-gray-800 hover:text-red-500 py-2 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-blue-100 rounded-l-full outline-none focus:outline-none"
                     >
                       LOG OUT
                     </button>
@@ -453,17 +474,22 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                 </div>
               </>
             ) : (
-              <div className="border-t border-white/20 mt-6 pt-4">
+              <div className="border-t border-blue-200 mt-6 pt-4">
                 <div className="overflow-hidden">
                   <button
                     onClick={handleLoginClick}
-                    className="block w-full text-left text-white hover:text-blue-300 py-4 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-white/10 rounded-l-full"
+                    className="block w-full text-left text-gray-800 hover:text-blue-600 py-2 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-blue-100 rounded-l-full outline-none focus:outline-none"
                   >
                     LOG IN
                   </button>
                 </div>
               </div>
             )}
+          </div>
+
+          {/* Footer */}
+          <div className="flex-shrink-0 py-4 text-center border-t border-blue-200">
+            <p className="text-gray-900 text-sm font-poppins">© 2024 Seorang Pelajar Sejati</p>
           </div>
         </div>
       </div>

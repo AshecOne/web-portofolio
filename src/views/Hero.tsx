@@ -1,6 +1,8 @@
+"use client";
 import * as React from "react";
 import Image from "next/image";
 import Link from "next/link";
+import { motion } from "framer-motion";
 import Container from "@/components/Container";
 
 interface IHeroProps {}
@@ -17,13 +19,28 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
           <div className="flex justify-between items-center pt-16">
             <div className="flex flex-col justify-center space-y-12 mr-10">
               <div>
-                <h1 className="hero-title text-8xl text-black text-shadow-lg">
+                <motion.h1
+                  initial={{ opacity: 0, x: -60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" as const }}
+                  className="hero-title text-8xl text-black text-shadow-lg"
+                >
                   Hello, <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Econ</span> is here
-                </h1>
-                <p className="hero-subtitle text-2xl text-gray-700 mt-6">
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, x: -60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+                  className="hero-subtitle text-2xl text-gray-700 mt-6"
+                >
                   A Physics Graduate&apos;s Journey into <span className="font-semibold text-blue-600">Creative Coding</span>
-                </p>
-                <div className="mt-8">
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.3 }}
+                  className="mt-8"
+                >
                   <Link
                     href="https://wa.me/6285156720292?text=Hello%2C%20Can%20I%20ask%20you%20?"
                     target="_blank"
@@ -31,10 +48,15 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                   >
                     Contact Me
                   </Link>
-                </div>
+                </motion.div>
               </div>
               <div className="flex items-center pt-5">
-                <div className="w-1/2 pl-48">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.4 }}
+                  className="w-1/2 pl-48"
+                >
                   <div className="relative group">
                     <Image
                       src="/learning-coding.webp"
@@ -45,16 +67,26 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                     />
                     <div className="absolute inset-0 rounded-full bg-gradient-to-r from-blue-500/20 to-purple-500/20 group-hover:opacity-0 transition-opacity duration-300"></div>
                   </div>
-                </div>
-                <div className="w-1/2">
+                </motion.div>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.4 }}
+                  className="w-1/2"
+                >
                   <h2 className="section-title text-2xl font-semibold text-gray-800 pl-5">Learn to Code</h2>
                   <p className="text-gray-600 text-md mt-2 font-inter pl-5">
                     This web is my learning <br /> progress to be a <span className="font-semibold text-blue-600">web developer</span>
                   </p>
-                </div>
+                </motion.div>
               </div>
             </div>
-            <div className="flex justify-center items-center ml-10">
+            <motion.div
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+              className="flex justify-center items-center ml-10"
+            >
               <div className="relative group">
                 <div className="relative">
                   <div className="w-64 h-80 border-2 border-blue-300 rounded-full shadow-lg"></div>
@@ -88,28 +120,42 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                     </a>
                   </div>
                 </div>
-                <div className="glass border border-white/30 rounded-2xl py-4 px-6 shadow-2xl absolute -bottom-14 -right-8 w-80 text-center backdrop-blur-sm">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.5 }}
+                  className="glass border border-white/30 rounded-2xl py-4 px-6 shadow-2xl absolute -bottom-14 -right-8 w-80 text-center backdrop-blur-sm"
+                >
                   <p className="text-blue-600 text-2xl font-bold font-poppins">
                     Trian Verson Tumanan
                   </p>
                   <h5 className="text-gray-700 text-md font-medium font-inter">
                     SouthEast Sulawesi, Kendari
                   </h5>
-                </div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
         {/* Mobile Screens */}
         <div className="md:hidden lg:hidden block xl:hidden">
           <div className="flex flex-col items-center space-y-8 pt-[100px] px-4">
-            <div>
+            <motion.div
+              initial={{ opacity: 0, x: -60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const }}
+            >
               <h1 className="hero-title text-4xl text-black text-center text-shadow">
                 Hello, <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Econ</span> is here
               </h1>
-            </div>
-            <div className="h-[245px] relative text-center">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+              className="h-[245px] relative text-center"
+            >
               <div className="relative w-[200px] h-[220px] border-2 border-blue-300 rounded-full -top-5 shadow-lg inline-block"></div>
               <div className="w-[170px] h-[200px] rounded-full shadow-xl bg-gradient-to-br from-indigo-500 via-blue-600 to-purple-700 absolute -top-2 left-0 right-0 mx-auto"></div>
               <div
@@ -138,21 +184,36 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                 </a>
               </div>
 
-              <div className="glass border border-white/30 rounded-2xl py-3 px-4 shadow-xl text-center -mt-10 w-64 backdrop-blur-sm">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.5 }}
+                className="glass border border-white/30 rounded-2xl py-3 px-4 shadow-xl text-center -mt-10 w-64 backdrop-blur-sm"
+              >
                 <p className="text-blue-600 text-xl font-bold font-poppins">
                   Trian Verson Tumanan
                 </p>
                 <h5 className="text-gray-700 text-sm font-medium font-inter">
                   SouthEast Sulawesi, Kendari
                 </h5>
-              </div>
-            </div>
-            <div className="h-[32px] mx-4">
+              </motion.div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, x: -60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+              className="h-[32px] mx-4"
+            >
               <p className="hero-subtitle text-md font-medium text-gray-700 text-center">
                 A Physics Graduate&apos;s Journey into <span className="font-semibold text-blue-600">Creative Coding</span>
               </p>
-            </div>
-            <div className="flex items-center space-x-4">
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.4 }}
+              className="flex items-center space-x-4"
+            >
               <div className="relative group">
                 <Image
                   src="/learning-coding.webp"
@@ -169,8 +230,12 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                   This web is my learning <br /> progress to be a <span className="font-semibold text-blue-600">web dev</span>
                 </p>
               </div>
-            </div>
-            <div>
+            </motion.div>
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.3 }}
+            >
               <Link
                 href="https://wa.me/6285156720292?text=Hello%2C%20Can%20I%20ask%20you%20?"
                 target="_blank"
@@ -178,7 +243,7 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
               >
                 Contact Me
               </Link>
-            </div>
+            </motion.div>
           </div>
         </div>
 
@@ -187,13 +252,28 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
           <div className="flex justify-between items-center">
             <div className="flex flex-col justify-center space-y-12 ml-10">
               <div>
-                <h1 className="hero-title text-6xl text-black text-shadow">
+                <motion.h1
+                  initial={{ opacity: 0, x: -60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" as const }}
+                  className="hero-title text-6xl text-black text-shadow"
+                >
                   Hello, <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Econ</span> is here
-                </h1>
-                <p className="hero-subtitle text-xl text-gray-700 mt-4">
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, x: -60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+                  className="hero-subtitle text-xl text-gray-700 mt-4"
+                >
                   A Physics Graduate&apos;s Journey into <span className="font-semibold text-blue-600">Creative Coding</span>
-                </p>
-                <div className="mt-6">
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.3 }}
+                  className="mt-6"
+                >
                   <Link
                     href="https://wa.me/6285156720292?text=Hello%2C%20Can%20I%20ask%20you%20?"
                     target="_blank"
@@ -201,9 +281,14 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                   >
                     Contact Me
                   </Link>
-                </div>
+                </motion.div>
               </div>
-              <div className="flex items-center pt-5 pl-13">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.4 }}
+                className="flex items-center pt-5 pl-13"
+              >
                 <div className="w-4/9 pr-8">
                   <div className="relative group">
                     <Image
@@ -222,9 +307,14 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                     This web is my learning <br /> progress to be a <span className="font-semibold text-blue-600">web dev</span>
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
-            <div className="flex justify-center items-center mr-10">
+            <motion.div
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+              className="flex justify-center items-center mr-10"
+            >
               <div className="relative group">
                 <div className="relative">
                   <div className="w-48 h-64 border-2 border-blue-300 rounded-full shadow-lg"></div>
@@ -258,16 +348,21 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                     </a>
                   </div>
                 </div>
-                <div className="glass border border-white/30 rounded-2xl py-3 px-4 shadow-2xl absolute -bottom-14 -right-6 w-64 text-center backdrop-blur-sm">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.5 }}
+                  className="glass border border-white/30 rounded-2xl py-3 px-4 shadow-2xl absolute -bottom-14 -right-6 w-64 text-center backdrop-blur-sm"
+                >
                   <p className="text-blue-600 text-xl font-bold font-poppins">
                     Trian Verson Tumanan
                   </p>
                   <h5 className="text-gray-700 text-sm font-medium font-inter">
                     SouthEast Sulawesi, Kendari
                   </h5>
-                </div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
 
@@ -276,13 +371,28 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
           <div className="flex justify-between items-center pt-5">
             <div className="flex flex-col justify-center space-y-12 mr-10">
               <div>
-                <h1 className="hero-title text-7xl text-black text-shadow-lg">
+                <motion.h1
+                  initial={{ opacity: 0, x: -60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" as const }}
+                  className="hero-title text-7xl text-black text-shadow-lg"
+                >
                   Hello, <span className="bg-gradient-to-r from-blue-600 to-purple-600 bg-clip-text text-transparent">Econ</span> is here
-                </h1>
-                <p className="hero-subtitle text-2xl text-gray-700 mt-6">
+                </motion.h1>
+                <motion.p
+                  initial={{ opacity: 0, x: -60 }}
+                  animate={{ opacity: 1, x: 0 }}
+                  transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+                  className="hero-subtitle text-2xl text-gray-700 mt-6"
+                >
                   A Physics Graduate&apos;s Journey into <span className="font-semibold text-blue-600">Creative Coding</span>
-                </p>
-                <div className="mt-8">
+                </motion.p>
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.3 }}
+                  className="mt-8"
+                >
                   <Link
                     href="https://wa.me/6285156720292?text=Hello%2C%20Can%20I%20ask%20you%20?"
                     target="_blank"
@@ -290,9 +400,14 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                   >
                     Contact Me
                   </Link>
-                </div>
+                </motion.div>
               </div>
-              <div className="flex items-center pt-5">
+              <motion.div
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.4 }}
+                className="flex items-center pt-5"
+              >
                 <div className="w-1/2">
                   <div className="relative group">
                     <Image
@@ -311,9 +426,14 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                     This web is my learning <br /> progress to be a <span className="font-semibold text-blue-600">web dev</span>
                   </p>
                 </div>
-              </div>
+              </motion.div>
             </div>
-            <div className="flex justify-center items-center ml-10">
+            <motion.div
+              initial={{ opacity: 0, x: 60 }}
+              animate={{ opacity: 1, x: 0 }}
+              transition={{ duration: 0.7, ease: "easeOut" as const, delay: 0.2 }}
+              className="flex justify-center items-center ml-10"
+            >
               <div className="relative group">
                 <div className="relative">
                   <div className="w-64 h-80 border-2 border-blue-300 rounded-full shadow-lg"></div>
@@ -347,16 +467,21 @@ const Hero: React.FunctionComponent<IHeroProps> = (props) => {
                     </a>
                   </div>
                 </div>
-                <div className="glass border border-white/30 rounded-2xl py-4 px-6 shadow-2xl absolute -bottom-14 -right-8 w-80 text-center backdrop-blur-sm">
+                <motion.div
+                  initial={{ opacity: 0, y: 20 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.5 }}
+                  className="glass border border-white/30 rounded-2xl py-4 px-6 shadow-2xl absolute -bottom-14 -right-8 w-80 text-center backdrop-blur-sm"
+                >
                   <p className="text-blue-600 text-2xl font-bold font-poppins">
                     Trian Verson Tumanan
                   </p>
                   <h5 className="text-gray-700 text-lg font-medium font-inter">
                     SouthEast Sulawesi, Kendari
                   </h5>
-                </div>
+                </motion.div>
               </div>
-            </div>
+            </motion.div>
           </div>
         </div>
       </Container>

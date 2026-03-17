@@ -1,6 +1,7 @@
 "use client";
 import React from "react";
 import Image from "next/image";
+import { motion } from "framer-motion";
 import { shootingGame } from "@/utils/shootingGame";
 import { suitGame } from "@/utils/suitGame";
 import { bukaToko } from "@/utils/tokoKelontong";
@@ -8,15 +9,25 @@ import Container from "@/components/Container";
 
 interface IGamesProps {}
 
+const fadeUp = (delay = 0) => ({
+  initial: { opacity: 0, y: 40 },
+  whileInView: { opacity: 1, y: 0 },
+  viewport: { once: true as const },
+  transition: { duration: 0.6, ease: "easeOut" as const, delay },
+});
+
 const Games: React.FunctionComponent<IGamesProps> = (props) => {
   return (
     <div className="py-16 bg-blue-50">
       <Container>
-        <h1 className="text-4xl md:text-5xl font-bold my-5 xl:my-14 text-center">
+        <motion.h1
+          {...fadeUp()}
+          className="text-4xl md:text-5xl font-bold my-5 xl:my-14 text-center"
+        >
           Wanna Play?
-        </h1>
+        </motion.h1>
         <div className="grid grid-cols-1 md:grid-cols-2 gap-8 mb-8">
-          <div>
+          <motion.div {...fadeUp(0.1)}>
             <div className="flex flex-col items-center justify-center h-full p-4">
               <div className="flex items-center justify-center mb-4 w-full h-40">
                 <Image
@@ -38,8 +49,8 @@ const Games: React.FunctionComponent<IGamesProps> = (props) => {
                 Try!
               </button>
             </div>
-          </div>
-          <div>
+          </motion.div>
+          <motion.div {...fadeUp(0.2)}>
             <div className="flex flex-col items-center justify-center h-full p-4">
               <div className="flex items-center justify-center mb-4 w-full h-40">
                 <Image
@@ -61,9 +72,9 @@ const Games: React.FunctionComponent<IGamesProps> = (props) => {
                 Try!
               </button>
             </div>
-          </div>
+          </motion.div>
         </div>
-        <div className="mb-4 md:mb-16">
+        <motion.div {...fadeUp(0.3)} className="mb-4 md:mb-16">
           <div className="flex flex-col items-center justify-center h-full p-4">
             <div className="flex items-center justify-center mb-4 w-full h-40">
               <Image
@@ -86,7 +97,7 @@ const Games: React.FunctionComponent<IGamesProps> = (props) => {
               Try!
             </button>
           </div>
-        </div>
+        </motion.div>
       </Container>
     </div>
   );
