@@ -174,6 +174,107 @@ const StartupProjects: React.FunctionComponent<IStartupProjectsProps> = (
             </div>
           </div>
         </div>
+
+        {/* Kawal Banjir Sumatra Project */}
+        <div className="mb-16">
+          <div className="flex flex-col h-full p-4 mb-10">
+
+            {/* Mobile: image centered */}
+            <motion.div
+              initial={{ opacity: 0, y: 40 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.1 }}
+              className="md:hidden mb-8 flex justify-center"
+            >
+              <Image
+                src="/kawal-banjir-mobile.png"
+                alt="Kawal Banjir Sumatra Mobile"
+                width={242}
+                height={445}
+                layout="intrinsic"
+                quality={100}
+                className="rounded-2xl"
+              />
+            </motion.div>
+
+            {/* Desktop: image + logo */}
+            <div className="hidden md:flex flex-row items-center justify-center mb-8 gap-6 md:gap-12">
+              <motion.div
+                initial={{ opacity: 0, x: -50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.1 }}
+              >
+                <Image
+                  src="/kawal-banjir.png"
+                  alt="Kawal Banjir Sumatra Desktop"
+                  width={921}
+                  height={548}
+                  layout="intrinsic"
+                  quality={100}
+                  className="rounded-lg"
+                />
+              </motion.div>
+
+              <motion.div
+                initial={{ opacity: 0, x: 50 }}
+                whileInView={{ opacity: 1, x: 0 }}
+                viewport={{ once: true }}
+                transition={{ duration: 0.6, ease: "easeOut" as const, delay: 0.2 }}
+                className="flex items-center"
+              >
+                <Image
+                  src="/kawal-banjir-logo.png"
+                  alt="Kawal Banjir Sumatra Logo"
+                  width={200}
+                  height={200}
+                  layout="intrinsic"
+                  quality={100}
+                />
+              </motion.div>
+            </div>
+
+            {/* Content */}
+            <div className="flex flex-col items-center justify-center">
+              <motion.h1
+                {...fadeUp(0.2)}
+                className="text-center text-2xl font-bold mb-2"
+              >
+                Kawal Banjir Sumatra
+              </motion.h1>
+              <motion.p
+                {...fadeUp(0.3)}
+                className="md:hidden text-center text-md font-medium mb-6 px-4"
+              >
+                Platform monitoring banjir real-time untuk Pulau Sumatra dengan
+                peta interaktif dan sistem pelaporan berbasis komunitas.
+              </motion.p>
+              <motion.p
+                {...fadeUp(0.3)}
+                className="hidden md:block text-center text-md font-medium md:text-xl md:px-8 lg:text-lg mb-6 lg:px-32"
+              >
+                A real-time flood monitoring and crowdsourced reporting platform
+                for Sumatra Island. Built to improve disaster response and
+                situational awareness, it features interactive Mapbox
+                visualization, victim statistics per region, severity-level
+                categorization, and timeline-based tracking. Community members
+                can submit flood reports with media documentation, while the
+                public can search and filter events by location or description —
+                keeping everyone informed during emergencies.
+              </motion.p>
+              <motion.a
+                {...fadeUp(0.4)}
+                href="https://kawalbanjirsumatra.site"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="bg-gradient-to-r from-blue-600 to-blue-700 text-white font-bold py-4 px-8 lg:py-4 lg:px-8 lg:text-lg md:py-6 md:px-12 md:text-xl rounded-full shadow-lg transition-all duration-300 ease-in-out hover:shadow-xl hover:scale-105 transform"
+              >
+                Visit Website
+              </motion.a>
+            </div>
+          </div>
+        </div>
       </Container>
     </section>
   );
