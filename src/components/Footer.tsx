@@ -9,9 +9,9 @@ const Footer: React.FunctionComponent<IFooterProps> = (props) => {
     <div className="w-full bg-blue-100 bg-opacity-90 py-2 h-[100px]">
       <Container>
         <div className="flex flex-col items-center">
-          <div className="flex items-center">
+          <div className="flex items-center gap-2">
             <Image
-              src="/logo.png"
+              src="/ashecone-logo.png"
               alt="Logo"
               className="max-w-16 h-auto"
               width={64}

@@ -190,10 +190,10 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                   initial={{ opacity: 0, x: -20 }}
                   animate={{ opacity: 1, x: 0 }}
                   transition={{ duration: 0.5, ease: "easeOut" as const, delay: 0.1 }}
-                  className="flex items-center font-poppins font-bold text-black hover:text-blue-700 transition duration-300 ease-in-out"
+                  className="flex items-center gap-2 font-poppins font-bold text-black hover:text-blue-700 transition duration-300 ease-in-out"
                 >
                   <Image
-                    src="/logo.png"
+                    src="/ashecone-logo.png"
                     alt="Logo"
                     width={50}
                     height={50}
@@ -376,7 +376,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
           <div className="flex items-center justify-between p-6 border-b border-blue-200 flex-shrink-0">
             <div className="flex items-center gap-3">
               <Image
-                src="/logo.png"
+                src="/ashecone-logo.png"
                 alt="Logo"
                 width={40}
                 height={40}
