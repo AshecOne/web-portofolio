@@ -109,7 +109,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
     <div className="overflow-hidden">
       <Link
         href={href}
-        {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
+        {...(external ? { target: "_blank", rel: "noopener noreferrer", prefetch: false } : {})}
         className="block text-gray-800 hover:text-blue-600 py-2 px-8 text-xl font-bold font-poppins transition-all duration-300 ease-in-out transform hover:-translate-x-2 hover:bg-blue-100 rounded-l-full outline-none focus:outline-none"
         onClick={onClick}
       >
@@ -279,7 +279,8 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
                   </li>
                   <li>
                     <Link
-                      href="https://drive.google.com/file/d/1YJRjNaKZTOkJdPIPz1ZtkN5KhA1sA4A8/view?usp=sharing"
+                      href="/cv.pdf"
+                      prefetch={false}
                       target="_blank"
                       rel="noopener noreferrer"
                       className="font-medium text-black hover:text-blue-700 transition duration-300 ease-in-out px-3.5"
@@ -445,7 +446,7 @@ const Navbar: React.FunctionComponent<INavbarProps> = (props) => {
             </MobileMenuItem>
             
             <MobileMenuItem
-              href="https://drive.google.com/file/d/1YJRjNaKZTOkJdPIPz1ZtkN5KhA1sA4A8/view?usp=sharing"
+              href="/cv.pdf"
               external
             >
               CV
